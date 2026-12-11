@@ -288,7 +288,19 @@ const records={
       }
     ]
   }
-
+,
+  "2026-12-11": {
+    "title": "Revisão da literatura e definição do eixo original",
+    "type": "Revisão e decisão",
+    "details": "O QUE FIZ\nReformulei o README e o cronograma conforme as orientações de 25/11 e fiz um levantamento preliminar da literatura sobre EEG, HBN e transtornos mentais.\n\nO QUE OBSERVEI\nEstatísticas por janela com classificadores já são técnicas comuns. Na HBN já existe um benchmark de multimorbidade (Langer et al., NeuroImage, 2022), com desempenho baixo (AUROC próximo de 0,57). Revisões recentes apontam a comorbidade como lacuna pouco tratada, e muitos estudos inflam a acurácia por não separar os participantes entre treino e teste.\n\nDECISÕES\nManter \"Extração\" no título. Definir como eixo original a separação do grupo controle e de três transtornos considerando as comorbidades (formulação multirrótulo), com um modelo matemático interpretável, comparado a redes neurais, clusterização, métodos convencionais e ao benchmark da HBN. Prever desde já o software para registro no INPI.\n\nPRÓXIMOS PASSOS\nRevisão sistemática para confirmar a lacuna, definição dos três transtornos com a orientação e início do estudo de janelamento.",
+    "links": [
+      {
+        "title": "Langer et al. (2022) — benchmark de multimorbidade na HBN",
+        "url": "https://doi.org/10.1016/j.neuroimage.2022.119348",
+        "note": "Referência de comparação"
+      }
+    ]
+  }
 };
 
 const monthEl=document.getElementById("month"),grid=document.getElementById("calendar"),popup=document.getElementById("popup");
