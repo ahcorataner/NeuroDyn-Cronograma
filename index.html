@@ -683,7 +683,7 @@ body[data-theme="light"] .unified-nav{color:#075e82;border-color:#93b8d2}
 
 <header class="unified-header" aria-label="Identidade institucional e científica NeuroDyn">
 <div class="unified-ufma"><img src="assets/ufma.png" alt="Brasão da UFMA"><div class="unified-ufma-copy"><h2>UNIVERSIDADE FEDERAL DO MARANHÃO</h2><p>Programa de Pós-Graduação em Engenharia Elétrica</p><p>Doutorado em Engenharia Elétrica</p><p>Automação e Controle · Processamento da Informação Biológica</p></div></div>
-<div class="unified-center"><div class="unified-eyebrow">PROJETO DE PESQUISA · DOUTORADO</div><img class="unified-logo" src="assets/neurodyn.png" alt="NeuroDyn"><h1 class="unified-hidden">NeuroDyn</h1><p class="unified-thesis">Identificação de Características Dinâmicas em Sinais EEG Pediátricos Aplicada à Investigação de Transtornos Mentais</p><div class="unified-people"><div><span>ORIENTADOR</span><strong>Prof. Dr. Allan Kardec Duailibe Barros Filho</strong></div><div><span>COORIENTADOR</span><strong>Prof. Dr. Jonathan Araújo Queiroz</strong></div><div><span>PESQUISADORA</span><strong>M.Sc. Renata Costa Rocha</strong></div></div></div>
+<div class="unified-center"><div class="unified-eyebrow">PROJETO DE PESQUISA · DOUTORADO</div><img class="unified-logo" src="assets/neurodyn.png" alt="NeuroDyn"><h1 class="unified-hidden">NeuroDyn</h1><p class="unified-thesis">Extração de Características Estatísticas de Sinais EEG Pediátricos para Investigação de Transtornos Mentais</p><div class="unified-people"><div><span>ORIENTADOR</span><strong>Prof. Dr. Allan Kardec Duailibe Barros Filho</strong></div><div><span>COORIENTADOR</span><strong>Prof. Dr. Jonathan Araújo Queiroz</strong></div><div><span>PESQUISADORA</span><strong>M.Sc. Renata Costa Rocha</strong></div></div></div>
 <div class="unified-module"><div class="unified-module-title">▦ CRONOGRAMA DE EXECUÇÃO (GANTT)</div><p>Planejamento e acompanhamento das etapas do projeto de doutorado.</p><div class="unified-module-links"><a href="diario/index.html" class="unified-nav">Abrir Diário Científico →</a><a href="https://github.com/ahcorataner/NeuroDyn" class="unified-nav" target="_blank" rel="noopener noreferrer">Voltar pro GitHub →</a></div></div>
 </header>
 
@@ -729,10 +729,11 @@ body[data-theme="light"] .unified-nav{color:#075e82;border-color:#93b8d2}
   <h2>Cronograma de execução científica</h2>
 
   <p class="description">
-    Planejamento semestral do NeuroDyn, estruturado em
-    metodologia matemática, validação neurofisiológica,
-    produção científica, desenvolvimento tecnológico
-    e conclusão da tese.
+    Planejamento semestral do NeuroDyn, reorganizado após a
+    reunião de 23/11/2026 com o coorientador: Parte 1 —
+    extração de características (janelamento e estatísticas),
+    Parte 2 — rede neural e clusterização, produção científica,
+    desenvolvimento tecnológico e conclusão da tese.
   </p>
 
   <div class="legend">
@@ -744,12 +745,12 @@ body[data-theme="light"] .unified-nav{color:#075e82;border-color:#93b8d2}
 
     <span>
       <i style="background:var(--blue)"></i>
-      Metodologia
+      Parte 1 · Características
     </span>
 
     <span>
       <i style="background:var(--teal)"></i>
-      Neurociência
+      Parte 2 · Rede neural
     </span>
 
     <span>
@@ -833,14 +834,14 @@ body[data-theme="light"] .unified-nav{color:#075e82;border-color:#93b8d2}
     <div class="deliverable">
       <strong>01</strong>
       <span>
-        Artigo científico — metodologia matemática
+        Artigo científico — janelamento e características estatísticas
       </span>
     </div>
 
     <div class="deliverable">
       <strong>02</strong>
       <span>
-        Artigo científico — validação neurofisiológica
+        Artigo científico — rede neural e clusterização
       </span>
     </div>
 
@@ -881,101 +882,66 @@ const groups = [
 
   {
     title:
-      "01 · FUNDAMENTAÇÃO E DESENVOLVIMENTO MATEMÁTICO",
+      "01 · EXPLORAÇÃO E REFORMULAÇÃO",
 
     tasks: [
-      [
-        "Auditoria HBN-EEG e experimentos E01–E20",
-        "Base experimental",
-        1, 2, "done"
-      ],
-      [
-        "Formulação da metodologia matemática",
-        "Contribuição central",
-        2, 4, "method"
-      ],
-      [
-        "Validação matemática e robustez",
-        "Testes e controles",
-        3, 4, "method"
-      ]
+      ["Experimentos exploratórios E01–E20", "Histórico · base experimental", 1, 2, "done"],
+      ["Reformulação com o coorientador", "Reunião de 23/11/2026", 2, 2, "done"],
+      ["Métodos convencionais", "Objetivo, contexto e problema", 2, 3, "method"]
     ]
   },
 
   {
     title:
-      "02 · VALIDAÇÃO NEUROFISIOLÓGICA",
+      "02 · PARTE 1 — EXTRAÇÃO DE CARACTERÍSTICAS",
 
     tasks: [
-      [
-        "Ampliação da amostra HBN-EEG",
-        "Dados pediátricos",
-        3, 5, "neuro"
-      ],
-      [
-        "Modelagem dinâmica de EEG",
-        "Análise de sistemas",
-        4, 5, "neuro"
-      ],
-      [
-        "Validação transdiagnóstica",
-        "Investigação clínica",
-        5, 6, "neuro"
-      ]
+      ["Documentação HBN, DUA e grupos", "Controle + 3 transtornos", 2, 3, "method"],
+      ["Download separado dos grupos", "EEG de repouso", 3, 3, "method"],
+      ["Estudo de janelamento", "Janelas de 1 s, 2 s e 10 s", 3, 3, "method"],
+      ["Estatísticas por janela e matriz", "Média, desvio, assimetria, curtose", 3, 4, "method"],
+      ["Gráficos e análise descritiva", "Por grupo, canal e janela", 3, 4, "method"]
     ]
   },
 
   {
     title:
-      "03 · PUBLICAÇÕES CIENTÍFICAS",
+      "03 · PARTE 2 — REDE NEURAL E CLUSTERIZAÇÃO",
 
     tasks: [
-      [
-        "Artigo 1 — metodologia matemática",
-        "Redação e submissão",
-        3, 4, "paper"
-      ],
-      [
-        "Artigo 2 — aplicação neurofisiológica",
-        "Redação e submissão",
-        5, 6, "paper"
-      ]
+      ["Clusterização", "Saudáveis × transtornos", 4, 4, "neuro"],
+      ["Rede neural (RNN ou transformer)", "Sequência de janelas", 4, 5, "neuro"],
+      ["Validação e comparação", "Frente a métodos convencionais", 5, 5, "neuro"]
     ]
   },
 
   {
     title:
-      "04 · DESENVOLVIMENTO TECNOLÓGICO",
+      "04 · PUBLICAÇÕES CIENTÍFICAS",
 
     tasks: [
-      [
-        "Protótipo computacional NeuroDyn",
-        "Implementação e testes",
-        4, 6, "product"
-      ],
-      [
-        "Documentação e preparação INPI",
-        "Registro pretendido",
-        5, 6, "product"
-      ]
+      ["Artigo 1 — janelamento e características", "Redação e submissão", 4, 4, "paper"],
+      ["Artigo 2 — rede neural e clusterização", "Redação e submissão", 5, 6, "paper"]
     ]
   },
 
   {
     title:
-      "05 · CONCLUSÃO ACADÊMICA",
+      "05 · DESENVOLVIMENTO TECNOLÓGICO",
 
     tasks: [
-      [
-        "Qualificação e redação da tese",
-        "Conforme calendário PPGEE",
-        4, 6, "thesis"
-      ],
-      [
-        "Revisão final e preparação da defesa",
-        "Consolidação dos resultados",
-        5, 6, "thesis"
-      ]
+      ["Protótipo computacional NeuroDyn", "Implementação e testes", 4, 6, "product"],
+      ["Documentação e preparação INPI", "Registro pretendido", 5, 6, "product"]
+    ]
+  },
+
+  {
+    title:
+      "06 · CONCLUSÃO ACADÊMICA",
+
+    tasks: [
+      ["Qualificação e redação da tese", "Conforme calendário PPGEE", 4, 6, "thesis"],
+      ["Revisão final e preparação da defesa", "Consolidação dos resultados", 5, 6, "thesis"]
     ]
   }
 
